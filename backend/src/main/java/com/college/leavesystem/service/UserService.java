@@ -21,7 +21,8 @@ public class UserService {
         }
         return null;
     }
-    
+
+    @SuppressWarnings("null")
     public User saveUser(User user) {
         return userRepository.save(user);
     }

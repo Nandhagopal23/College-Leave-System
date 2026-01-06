@@ -4,6 +4,7 @@ import com.college.leavesystem.model.LeaveRequest;
 import com.college.leavesystem.enums.LeaveStatus;
 import com.college.leavesystem.repository.LeaveRequestRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -28,10 +29,10 @@ public class LeaveService {
     public List<LeaveRequest> getAllLeaves() {
         return leaveRequestRepository.findAll();
     }
-    
-    public LeaveRequest updateStatus(Long leaveId, LeaveStatus status) {
+
+    public LeaveRequest updateStatus(@NonNull Long leaveId, LeaveStatus status) {
         LeaveRequest leave = leaveRequestRepository.findById(leaveId)
-            .orElseThrow(() -> new RuntimeException("Leave not found"));
+                .orElseThrow(() -> new RuntimeException("Leave not found"));
         leave.setStatus(status);
         return leaveRequestRepository.save(leave);
     }
